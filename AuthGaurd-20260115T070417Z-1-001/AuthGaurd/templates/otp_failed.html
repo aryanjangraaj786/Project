@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>AuthGuard | OTP Verification Failed</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<div class="card error-card">
+    <div class="error-icon">❌</div>
+
+    <h2>Invalid OTP</h2>
+
+    <p class="info">
+        The OTP you entered is incorrect or expired.<br>
+        Please try again.
+    </p>
+
+    <a href="/otp">
+        <button>Retry OTP</button>
+    </a>
+
+    <a href="/logout" style="margin-top:10px; display:block;">
+        <button style="background:#ff4d4d;">Cancel Login</button>
+    </a>
+</div>
+
+</body>
+</html>

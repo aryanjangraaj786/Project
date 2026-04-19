@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>AuthGuard | Login Failed</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<div class="card error-card">
+    <div class="error-icon">❌</div>
+
+    <h2>Login Failed</h2>
+
+    <p class="info">
+        Invalid username or password.<br>
+        Please check your credentials and try again.
+    </p>
+
+    <a href="/">
+        <button>Retry Login</button>
+    </a>
+
+    <a href="{{ url_for('register') }}" style="margin-top:10px; display:block;">
+        <button style="background:#ffaa00;">Register New Account</button>
+    </a>
+</div>
+
+</body>
+</html>

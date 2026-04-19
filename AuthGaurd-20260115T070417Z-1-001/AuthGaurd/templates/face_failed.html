@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>AuthGuard | Face Verification Failed</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<div class="card error-card">
+    <div class="error-icon">❌</div>
+    <h2>Face Authentication Failed</h2>
+
+    <p class="info">
+        We could not verify your identity.<br>
+        Please ensure good lighting and try again.
+    </p>
+
+    <a href="/face">
+        <button>Retry Face Verification</button>
+    </a>
+
+    <a href="/logout" style="margin-top:10px; display:block;">
+        <button style="background:#ff4d4d;">Logout</button>
+    </a>
+</div>
+
+</body>
+</html>

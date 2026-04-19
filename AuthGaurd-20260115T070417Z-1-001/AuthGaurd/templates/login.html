@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>AuthGuard | Login</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<div class="card">
+    <h2>🔐 AuthGuard Login</h2>
+    <form method="post">
+        <input type="text" name="username" placeholder="Username" required>
+        <input type="password" name="password" placeholder="Password" required>
+        <button type="submit">Login</button>
+    </form>
+    <div class="info">
+    New user?
+    <a href="{{ url_for('register') }}" style="color:#00c6ff;">
+        Register here
+    </a>
+</div>
+
+    <div class="info">Multi-Factor Authentication Enabled</div>
+</div>
+
+</body>
+</html>

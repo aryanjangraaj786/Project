@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Social Media UI</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 0;
+      background: #f0f2f5;
+    }
+    header {
+      background: #1877f2;
+      color: white;
+      padding: 10px 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .container {
+      display: flex;
+      max-width: 1000px;
+      margin: 20px auto;
+    }
+    .sidebar {
+      width: 25%;
+      padding: 10px;
+    }
+    .feed {
+      width: 50%;
+    }
+    .card {
+      background: white;
+      padding: 15px;
+      margin-bottom: 15px;
+      border-radius: 8px;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+    }
+    textarea {
+      width: 100%;
+      padding: 10px;
+      border-radius: 6px;
+      border: 1px solid #ccc;
+      resize: none;
+    }
+    button {
+      margin-top: 10px;
+      padding: 8px 15px;
+      background: #1877f2;
+      color: white;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+    .post {
+      margin-top: 10px;
+    }
+    .like-btn {
+      color: #1877f2;
+      cursor: pointer;
+      margin-top: 5px;
+      display: inline-block;
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <h2>MySocial</h2>
+  <input type="text" placeholder="Search...">
+</header>
+
+<div class="container">
+  <div class="sidebar">
+    <div class="card">
+      <h3>Profile</h3>
+      <p>Dimple Gupta</p>
+    </div>
+  </div>
+
+  <div class="feed">
+    <div class="card">
+      <textarea id="postInput" rows="3" placeholder="What's on your mind?"></textarea>
+      <button onclick="addPost()">Post</button>
+    </div>
+
+    <div id="posts"></div>
+  </div>
+
+  <div class="sidebar">
+    <div class="card">
+      <h3>Suggestions</h3>
+      <p>User1</p>
+      <p>User2</p>
+    </div>
+  </div>
+</div>
+
+<script>
+  function addPost() {
+    const input = document.getElementById("postInput");
+    const text = input.value.trim();
+
+    if (text === "") return;
+
+    const postDiv = document.createElement("div");
+    postDiv.className = "card post";
+
+    postDiv.innerHTML = `
+      <p>${text}</p>
+      <span class="like-btn" onclick="likePost(this)">❤️ Like</span>
+      <span class="like-count"> 0</span>
+    `;
+
+    document.getElementById("posts").prepend(postDiv);
+    input.value = "";
+  }
+
+  function likePost(btn) {
+    const countSpan = btn.nextElementSibling;
+    let count = parseInt(countSpan.innerText);
+    count++;
+    countSpan.innerText = count;
+  }
+</script>
+
+</body>
+</html>
